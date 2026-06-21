@@ -1,0 +1,105 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Sistema de Controle de Estoque com Simulação de Ruptura</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <header class="page-header">
+    <div>
+      <p class="tag">Acadêmico · LocalStorage · Simulação de Ruptura</p>
+      <h1>Sistema de Controle de Estoque</h1>
+      <p class="subtitle">Gerencie produtos, registre parâmetros de estoque e execute simulações de ruptura em cenários estáveis e voláteis.</p>
+    </div>
+  </header>
+
+  <main class="layout">
+    <section class="panel form-panel">
+      <h2>Cadastro de produto</h2>
+      <form id="product-form" class="product-form">
+        <input type="hidden" id="product-id" />
+
+        <label for="product-name">Nome do produto</label>
+        <input type="text" id="product-name" placeholder="Ex: Parafuso M8" required />
+
+        <label for="stock-current">Estoque atual</label>
+        <input type="number" id="stock-current" min="0" step="1" placeholder="Ex: 150" required />
+
+        <label for="average-demand">Demanda média diária</label>
+        <input type="number" id="average-demand" min="0" step="0.1" placeholder="Ex: 12.5" required />
+
+        <label for="lead-time">Lead time (dias)</label>
+        <input type="number" id="lead-time" min="0" step="1" placeholder="Ex: 5" required />
+
+        <label for="safety-stock">Estoque de segurança</label>
+        <input type="number" id="safety-stock" min="0" step="1" placeholder="Ex: 20" required />
+
+        <div class="form-actions">
+          <button type="submit" class="button primary" id="save-button">Salvar produto</button>
+          <button type="button" class="button secondary" id="cancel-edit-button">Cancelar</button>
+        </div>
+        <p id="form-message" class="form-message" aria-live="polite"></p>
+      </form>
+
+      <div class="panel scenario-panel">
+        <h2>Configuração de cenários</h2>
+        <p>Selecione os cenários que deseja incluir na simulação.</p>
+        <div class="scenario-options" id="scenario-options"></div>
+        <button type="button" class="button primary" id="simulate-button">Executar simulação</button>
+      </div>
+
+      <div class="panel summary-panel" id="summary-panel">
+        <h2>Resumo</h2>
+        <p id="summary-text">Cadastre produtos para visualizar o risco de ruptura.</p>
+      </div>
+    </section>
+
+    <section class="panel table-panel">
+      <h2>Produtos cadastrados</h2>
+      <div class="table-scroll">
+        <table class="product-table" id="product-table">
+          <thead>
+            <tr>
+              <th>Produto</th>
+              <th>Estoque</th>
+              <th>Demanda/dia</th>
+              <th>Lead time</th>
+              <th>Estoque seg.</th>
+              <th>Situação</th>
+              <th>Ações</th>
+            </tr>
+          </thead>
+          <tbody id="product-table-body"></tbody>
+        </table>
+      </div>
+      <p id="product-table-empty" class="table-empty">Nenhum produto cadastrado. Use o formulário para adicionar um produto.</p>
+
+      <h2>Resultados da simulação</h2>
+      <div class="table-scroll">
+        <table class="results-table" id="results-table">
+          <thead>
+            <tr>
+              <th>Produto</th>
+              <th>Cenário</th>
+              <th>Dias até ruptura</th>
+              <th>Reposição sugerida</th>
+              <th>Risco</th>
+              <th>Crítico</th>
+            </tr>
+          </thead>
+          <tbody id="results-table-body"></tbody>
+        </table>
+      </div>
+      <p id="results-table-empty" class="table-empty">Execute a simulação para visualizar os resultados.</p>
+    </section>
+  </main>
+
+  <footer class="page-footer">
+    <p>Dados persistidos localmente no navegador usando LocalStorage.</p>
+  </footer>
+
+  <script src="script.js"></script>
+</body>
+</html>
